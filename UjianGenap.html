@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html>
+<head>
+	<title>UJIAN GENAP</title>
+</head>
+<body>
+
+<script>
+	let kaos = 30000;
+	let kemeja = 50000;
+	let jaket = 75000;
+	let hoodie = 100000;
+
+	let jumlahTransaksi =prompt("Masukan Jumlah Transaksi");
+
+	let totalPendapatan = 0;
+	let totalDiskon = 0;
+
+	for (let a = 1; a <= jumlahTransaksi; a++) {
+
+		let jenisBaju = prompt("Masukan Jenis Baju");
+		let hargaSatuan = prompt("Masukan Harga Satuan");
+		let jumlahBaju = prompt("Masukan Jumlah Baju yang dibeli");
+		let sesiPembeli = prompt("Masukan Sesi Pembelian (pagi / siang / malam)");
+
+		let total = hargaSatuan * jumlahBaju;
+		let diskon = 0;
+
+		//SESI PAGI//
+		if (sesiPembeli == "pagi") {
+
+			if (jumlahBaju <= 10) {
+				diskon = 0;
+			} 
+			else if (jumlahBaju <= 20) {
+				let diskon1 = 10 * hargaSatuan * 0.05;
+				let sisa = (jumlahBaju - 10) * hargaSatuan * 0.10;
+				diskon = diskon1 + sisa;
+			} 
+			else {
+				let diskon1 = 10 * hargaSatuan * 0.05;
+				let diskon2 = 10 * hargaSatuan * 0.12;
+				let sisa = (jumlahBaju - 20) * hargaSatuan * 0.22;
+				diskon = diskon1 + diskon2 + sisa;
+			}
+
+		} 
+		//SESI MALAM//
+		else if (sesiPembeli == "malam") {
+
+			if (jumlahBaju <= 10) {
+				diskon = total * 0.05;
+			} 
+			else if (jumlahBaju <= 20) {
+				let diskon1 = 10 * hargaSatuan * 0.10;
+				let sisa = (jumlahBaju - 10) * hargaSatuan * 0.18;
+				diskon = diskon1 + sisa;
+			} 
+			else {
+				let diskon1 = 10 * hargaSatuan * 0.15;
+				let diskon2 = 10 * hargaSatuan * 0.25;
+				let sisa = (jumlahBaju - 20) * hargaSatuan * 0.35;
+				diskon = diskon1 + diskon2 + sisa;
+			}
+
+		} 
+		//SESI SIANG//
+		else {
+			diskon = 0;
+		}
+
+		let totalBayar = total - diskon;
+
+		totalPendapatan += totalBayar;
+		totalDiskon += diskon;
+
+		console.log(`===Transaksi ke-${a}gggggg===`);
+		console.log(`Jenis Baju       : ${jenisBaju}`);
+		console.log(`Harga Satuan     : Rp ${hargaSatuan}`);
+		console.log(`Jumlah Baju      : ${jumlahBaju}`);
+		console.log(`Sesi Pembelian   : ${sesiPembeli}`);
+		console.log(`Total Harga      : Rp ${total}`);
+		console.log(`Diskon           : Rp ${diskon}`);
+		console.log(`Total Bayar      : Rp ${totalBayar}`);
+	}
+
+	//REKAP AKHIR//
+	console.log("=== REKAP AKHIR PENJUALAN ===");
+	console.log("Total Transaksi      : " + jumlahTransaksi);
+	console.log("Total Diskon         : Rp " + totalDiskon);
+	console.log("Total Pendapatan     : Rp " + totalPendapatan);
+	console.log("Rata-rata Pendapatan : Rp " + (totalPendapatan / jumlahTransaksi));
+</script>
+
+</body>
+</html>
